@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Face Capture</title>
+	<style>
+		body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; padding: 0; background: #0b1020; color: #e7ecff; }
+		.header { padding: 16px; text-align: center; background: #11183a; border-bottom: 1px solid #1f2b5a; }
+		.container { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; }
+		.video-wrapper { position: relative; width: min(90vw, 720px); }
+		video { width: 100%; border-radius: 8px; background: #000; }
+		canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+		.status { margin-top: 8px; font-size: 14px; color: #bcd; }
+		.badge { display: inline-block; padding: 2px 8px; border: 1px solid #2f3f88; border-radius: 999px; background: #151f4a; color: #a8bbff; font-size: 12px; }
+		button { background: #2a49ff; border: none; color: #fff; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+		button[disabled] { background: #39477a; cursor: not-allowed; }
+		.controls { display: flex; gap: 10px; margin-top: 6px; }
+		.footer { text-align: center; opacity: 0.8; font-size: 12px; padding-bottom: 8px; }
+	</style>
+	<script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.min.js"></script>
+</head>
+<body>
+	<div class="header">
+		<div><span class="badge" id="mode">Initializing…</span></div>
+		<h2 style="margin: 8px 0 0 0;">Webcam Face Scanner</h2>
+		<div class="status" id="hint">Loading models…</div>
+	</div>
+	<div class="container">
+		<div class="video-wrapper">
+			<video id="video" autoplay muted playsinline></video>
+			<canvas id="overlay"></canvas>
+		</div>
+		<div class="controls">
+			<button id="startBtn" disabled>Start</button>
+			<button id="stopBtn" disabled>Stop</button>
+		</div>
+		<div class="status" id="status"></div>
+		<div class="footer">If the window doesn't close automatically, you can close it after the scan.</div>
+	</div>
+	<script src="/capture.js"></script>
+</body>
+</html>
+
+
